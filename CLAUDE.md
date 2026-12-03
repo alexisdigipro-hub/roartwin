@@ -23,6 +23,7 @@ dashes; the app's own text is English by default, with Greek as a choice (app.js
 - Look since 0.7.0 (Alex, 30 Oct: "RoarWriter, RoarList, RoarMorph, RoarKit exactly alike, as RoarMail"): app/theme.css,
   loaded last, RoarMail's Simba (floating graphite glass columns, red accent that glows, the chosen thing lit from inside,
   12px corners, Jost wordmark from app/fonts). Keep it in step with RoarMail's styles.css and RoarMorph/RoarWriter's copy.
+- Signing (Alex, 3 Dec): the Mac build is signed with Developer ID and notarized (scripts/devid.py with the ASC_* secrets, as RoarMe, RoarMail and RoarPlay; adhoc-sign.js steps aside then), so it opens with no warning; the updater swaps in only a new app whose signature holds. Startup items' osascript needs the apple-events entitlement and NSAppleEventsUsageDescription. licenses/NOTICES.txt ships in Resources/licenses.
 - Releases: bump `version` in package.json, tag `vX.Y.Z`, push the tag (.github/workflows/desktop.yml); the release's
   files are the download links and what electron/updater.js looks at.
 - Work on a branch, open a PR, wait for the green check (.github/workflows/check.yml), merge it yourself.

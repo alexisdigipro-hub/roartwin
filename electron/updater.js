@@ -124,11 +124,10 @@ if hdiutil attach -nobrowse -readonly -noautoopen -mountpoint "$MNT" "$DMG" >/de
   # the new app keeps its own name (RoarTwin became RoarKit, 28 Oct), next to where the old one was
   DEST="$(dirname "$APP")/$(basename "$SRC")"
   EXE="$(defaults read "$SRC/Contents/Info" CFBundleExecutable 2>/dev/null)"
-  if [ -n "$SRC" ] && [ -n "$EXE" ] && ditto "$SRC" "$DEST.new" && [ -x "$DEST.new/Contents/MacOS/$EXE" ]; then
+  if [ -n "$SRC" ] && [ -n "$EXE" ] && ditto "$SRC" "$DEST.new" && [ -x "$DEST.new/Contents/MacOS/$EXE" ] && codesign --verify --deep --strict "$DEST.new" 2>/dev/null; then
     rm -rf "$APP.old" && mv "$APP" "$APP.old"
     [ "$DEST" != "$APP" ] && rm -rf "$DEST"
     if mv "$DEST.new" "$DEST"; then rm -rf "$APP.old"; APP="$DEST"; else mv "$APP.old" "$APP"; rm -rf "$DEST.new"; fi
-    xattr -dr com.apple.quarantine "$APP" 2>/dev/null
     rm -f "$DMG"
   else
     rm -rf "$DEST.new"

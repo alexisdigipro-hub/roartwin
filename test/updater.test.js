@@ -39,7 +39,7 @@ const from = swap.findIndex((l) => l.startsWith('  SRC=')), to = swap.findIndex(
 assert.ok(from > 0 && to > from)
 // the body between mounting and unmounting, with `defaults read` and ditto stood in for (as on a Mac)
 const body = swap.slice(from, to).join('\n')
-const script = (mnt, app) => `set -u\nMNT="${mnt}"; APP="${app}"; DMG="${path.join(root, 'x.dmg')}"\ndefaults() { cat "$2.exe" 2>/dev/null; }\nditto() { cp -R "$1" "$2"; }\nxattr() { :; }\n${body}\necho "$APP"`
+const script = (mnt, app) => `set -u\nMNT="${mnt}"; APP="${app}"; DMG="${path.join(root, 'x.dmg')}"\ndefaults() { cat "$2.exe" 2>/dev/null; }\nditto() { cp -R "$1" "$2"; }\nxattr() { :; }\ncodesign() { :; }\n${body}\necho "$APP"`
 // 0.4.2+: RoarTwin.app becomes RoarKit.app beside it
 bundle(path.join(root, 'mnt1', 'RoarKit.app'), 'RoarKit', 'RoarTwin')
 fs.writeFileSync(path.join(root, 'mnt1', 'RoarKit.app', 'Contents', 'Info.exe'), 'RoarKit')

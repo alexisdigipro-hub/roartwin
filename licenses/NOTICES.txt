@@ -1,0 +1,15 @@
+RoarKit, third-party notices
+
+RoarKit is Copyright (c) 2026 THEMADLIONS. It contains the following software of others.
+
+FFmpeg
+  https://ffmpeg.org, through the ffmpeg-static package (https://github.com/eugeneware/ffmpeg-static).
+  Licensed under the GNU General Public License; its licence text is ffmpeg.LICENSE inside
+  app.asar.unpacked/node_modules/ffmpeg-static, and the source of the build used is linked from ffmpeg.README there.
+
+Electron and Chromium
+  https://www.electronjs.org. Licensed under the MIT License and the licences of Chromium, listed in the files
+  LICENSE and LICENSES.chromium.html that come with the app.
+
+Jost typeface
+  By indestructible type*, licensed under the SIL Open Font License 1.1.

@@ -17,5 +17,7 @@ exports.default = async function (context) {
   const app = path.join(context.appOutDir, `${name}.app`)
   const old = path.join(app, 'Contents', 'MacOS', 'RoarTwin')
   if (name !== 'RoarTwin' && !fs.existsSync(old)) fs.symlinkSync(name, old)
+  // signed with Developer ID by electron-builder after this when the build has it (3 Dec 2026, scripts/devid.py)
+  if (process.env.CSC_NAME || process.env.CSC_LINK) return
   execFileSync('codesign', ['--force', '--deep', '--sign', '-', app], { stdio: 'inherit' })
 }
